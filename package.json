@@ -1,0 +1,11 @@
+{
+  "name": "@openaec/ui",
+  "version": "0.1.0",
+  "description": "OpenAEC shared design tokens and component CSS",
+  "main": "css/tokens.css",
+  "files": [
+    "css/"
+  ],
+  "keywords": ["openaec", "design-tokens", "ui"],
+  "license": "MIT"
+}
