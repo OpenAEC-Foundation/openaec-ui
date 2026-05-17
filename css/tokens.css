@@ -1,12 +1,22 @@
 /*
- * OpenAEC Design Tokens
- * Source of truth: BIM Validator design system
- * Used by: BCF Platform, Reports, Warmteverlies, Zaagplan
+ * OpenAEC Design Tokens — v0.2.0
  *
  * Usage: import this file in your app entry point
  *   @import "@openaec/ui/css/tokens.css";
  *
- * Then use: data-theme="light" or data-theme="openaec" on <html> or root element
+ * Themes (set on <html> or root element):
+ *   data-theme="light"          — True light theme (new in 0.2.0)
+ *   data-theme="openaec-forge"  — Deep Forge dark-brown theme (was "light" pre-0.2.0)
+ *   data-theme="openaec"        — Dark theme (OpenAEC dark)
+ *
+ * Migration note (0.2.0):
+ *   data-theme="light" is now actually light.
+ *   Old behaviour (Deep Forge) is available as data-theme="openaec-forge".
+ *
+ * BACKWARDS COMPAT: :root defaults mirror openaec-forge so apps that set
+ * no data-theme attribute retain their previous appearance unchanged.
+ *
+ * Used by: BCF Platform, Reports, Warmteverlies, BIM Validator, Zaagplan
  */
 
 /* ── Base (shared across themes) ──────────────────────────────── */
@@ -53,11 +63,96 @@
   --oaec-touch-target: 44px;
   --oaec-sidebar-width: 280px;
   --oaec-topbar-height: 48px;
+
+  /* ── Default color tokens (= openaec-forge, backwards compat) ── */
+  --oaec-bg: #36363E;
+  --oaec-bg-lighter: #44444C;
+  --oaec-bg-surface: #36363E;
+  --oaec-bg-input: #2E2E36;
+  --oaec-bg-canvas: #1a1a2e;
+
+  --oaec-accent: #D97706;
+  --oaec-accent-hover: #EA580C;
+  --oaec-accent-soft: rgba(217, 119, 6, 0.08);
+  --oaec-accent-tint: rgba(217, 119, 6, 0.8);
+  --oaec-accent-text: #36363E;
+
+  --oaec-text: #FAFAF9;
+  --oaec-text-secondary: rgba(250, 250, 249, 0.6);
+  --oaec-text-muted: rgba(250, 250, 249, 0.5);
+  --oaec-text-faint: rgba(250, 250, 249, 0.4);
+
+  --oaec-border: rgba(217, 119, 6, 0.25);
+  --oaec-border-subtle: rgba(217, 119, 6, 0.15);
+
+  --oaec-hover: rgba(217, 119, 6, 0.1);
+  --oaec-hover-strong: rgba(217, 119, 6, 0.18);
+
+  --oaec-success: #16A34A;
+  --oaec-success-soft: rgba(22, 163, 74, 0.15);
+  --oaec-danger: #f87171;
+  --oaec-danger-hover: #ef4444;
+  --oaec-danger-soft: rgba(248, 113, 113, 0.15);
+  --oaec-warning: #F59E0B;
+  --oaec-warning-soft: rgba(245, 158, 11, 0.15);
+  --oaec-info: #60A5FA;
+  --oaec-info-soft: rgba(96, 165, 250, 0.15);
+
+  --oaec-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --oaec-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --oaec-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  --oaec-scrollbar-track: transparent;
+  --oaec-scrollbar-thumb: rgba(217, 119, 6, 0.25);
+  --oaec-scrollbar-thumb-hover: rgba(217, 119, 6, 0.4);
 }
 
-/* ── Light theme ──────────────────────────────────────────────── */
-[data-theme="light"],
-:root {
+/* ── True light theme (new in 0.2.0) ─────────────────────────── */
+[data-theme="light"] {
+  --oaec-bg: #FAFAF9;
+  --oaec-bg-lighter: #FFFFFF;
+  --oaec-bg-surface: #FFFFFF;
+  --oaec-bg-input: #FFFFFF;
+  --oaec-bg-canvas: #F5F5F4;
+
+  --oaec-accent: #D97706;
+  --oaec-accent-hover: #EA580C;
+  --oaec-accent-soft: rgba(217, 119, 6, 0.08);
+  --oaec-accent-tint: rgba(217, 119, 6, 0.8);
+  --oaec-accent-text: #FFFFFF;
+
+  --oaec-text: #36363E;
+  --oaec-text-secondary: #57534E;
+  --oaec-text-muted: #71717A;
+  --oaec-text-faint: #A1A1AA;
+
+  --oaec-border: #E7E5E4;
+  --oaec-border-subtle: rgba(214, 211, 209, 0.6);
+
+  --oaec-hover: rgba(217, 119, 6, 0.06);
+  --oaec-hover-strong: rgba(217, 119, 6, 0.12);
+
+  --oaec-success: #16A34A;
+  --oaec-success-soft: rgba(22, 163, 74, 0.15);
+  --oaec-danger: #dc2626;
+  --oaec-danger-hover: #b91c1c;
+  --oaec-danger-soft: rgba(220, 38, 38, 0.10);
+  --oaec-warning: #F59E0B;
+  --oaec-warning-soft: rgba(245, 158, 11, 0.15);
+  --oaec-info: #2563EB;
+  --oaec-info-soft: rgba(37, 99, 235, 0.10);
+
+  --oaec-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --oaec-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --oaec-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --oaec-scrollbar-track: transparent;
+  --oaec-scrollbar-thumb: rgba(217, 119, 6, 0.25);
+  --oaec-scrollbar-thumb-hover: rgba(217, 119, 6, 0.4);
+}
+
+/* ── Deep Forge theme (was "light" pre-0.2.0, dark-brown palette) */
+[data-theme="openaec-forge"] {
   --oaec-bg: #36363E;
   --oaec-bg-lighter: #44444C;
   --oaec-bg-surface: #36363E;
